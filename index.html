@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis Mazos de Commander</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,2 21,12 12,22 3,12' fill='none' stroke='%23f0d58c' stroke-width='2'/%3E%3Cpolygon points='12,7 16.5,12 12,17 7.5,12' fill='%23e2c06d'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-header">
+      <svg class="brand-logo" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <polygon points="12,2 21,12 12,22 3,12" fill="none" stroke="#f0d58c" stroke-width="2" />
+        <polygon points="12,7 16.5,12 12,17 7.5,12" fill="#e2c06d" />
+      </svg>
+      <h1>Commander Vault</h1>
+    </div>
+    <p class="subtitle">Mis mazos, fundas y registro de partidas</p>
+    <div class="topbar-actions">
+      <button type="button" class="add-deck-btn">Añadir deck</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="deck-grid"></section>
+
+    <form class="add-deck-form" hidden novalidate>
+      <div class="add-deck-row">
+        <label for="new-deck-commander">Nombre del comandante (exacto en inglés) *</label>
+        <input
+          id="new-deck-commander"
+          name="commander"
+          type="text"
+          placeholder="Ej. Atraxa, Praetors' Voice"
+        />
+      </div>
+
+      <div class="add-deck-row">
+        <label for="new-deck-archetype">Arquetipo *</label>
+        <input
+          id="new-deck-archetype"
+          name="archetype"
+          type="text"
+          placeholder="Ej. Superfriends / Contadores"
+        />
+      </div>
+
+      <div class="add-deck-row">
+        <label for="new-deck-label">Etiqueta (bracket o colores) *</label>
+        <input
+          id="new-deck-label"
+          name="label"
+          type="text"
+          placeholder="Ej. Bracket 3 · WUBG"
+        />
+      </div>
+
+      <div class="add-deck-row">
+        <label for="new-deck-sleeve">Color de funda</label>
+        <input id="new-deck-sleeve" name="sleeveColor" type="color" value="#c93b2b" />
+      </div>
+
+      <p class="add-deck-error" role="alert" hidden></p>
+
+      <div class="add-deck-actions">
+        <button type="submit" class="match-submit-btn">Guardar deck</button>
+        <button type="button" class="deck-cancel-btn">Cancelar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="scryfall.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle del mazo — Commander Vault</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,2 21,12 12,22 3,12' fill='none' stroke='%23f0d58c' stroke-width='2'/%3E%3Cpolygon points='12,7 16.5,12 12,17 7.5,12' fill='%23e2c06d'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-header">
+      <svg class="brand-logo" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <polygon points="12,2 21,12 12,22 3,12" fill="none" stroke="#f0d58c" stroke-width="2" />
+        <polygon points="12,7 16.5,12 12,17 7.5,12" fill="#e2c06d" />
+      </svg>
+      <h1>Commander Vault</h1>
+    </div>
+    <p class="subtitle">Detalle de mazo y registro de partidas</p>
+  </header>
+
+  <main class="container">
+    <section class="deck-detail">
+      <div class="detail-top-bar">
+        <a class="detail-back-btn" href="index.html">← Volver a mazos</a>
+      </div>
+
+      <div class="detail-hero">
+        <div class="detail-stack">
+          <div class="sleeve-layer layer-2"></div>
+          <div class="sleeve-layer layer-1"></div>
+          <div class="commander-face detail-commander-face">
+            <img class="commander-art" alt="Arte del comandante" />
+            <div class="commander-overlay">
+              <h2 class="detail-commander-name"></h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <span class="detail-label"></span>
+          <h3 class="detail-title"></h3>
+          <p class="detail-archetype"></p>
+          <p class="detail-sleeve-info"></p>
+        </div>
+      </div>
+
+      <div class="detail-tabs" role="tablist">
+        <button type="button" class="detail-tab-btn is-active" data-tab="decklist">
+          Lista del mazo
+        </button>
+        <button type="button" class="detail-tab-btn" data-tab="matches">
+          Win rate y partidas
+        </button>
+      </div>
+
+      <div class="detail-panel" data-panel="decklist"></div>
+
+      <div class="detail-panel" data-panel="matches" hidden>
+        <div class="detail-stats-box">
+          <p class="detail-winrate-value">Win rate: —</p>
+          <p class="detail-matches-count"></p>
+        </div>
+
+        <form class="match-form" novalidate>
+          <div class="match-form-row">
+            <label for="match-result">Resultado *</label>
+            <select id="match-result" name="result">
+              <option value="">Elige resultado...</option>
+              <option value="win">Victoria</option>
+              <option value="loss">Derrota</option>
+              <option value="draw">Empate</option>
+            </select>
+          </div>
+
+          <div class="match-form-row">
+            <label for="match-duration">Duración (minutos) *</label>
+            <input id="match-duration" name="duration" type="number" min="1" step="1" placeholder="Ej. 45" />
+          </div>
+
+          <div class="match-form-row">
+            <label for="match-opponents">Comandantes rivales (separados por comas)</label>
+            <input id="match-opponents" name="opponents" type="text" placeholder="Ej. Atraxa, Krenko, Ur-Dragon" />
+          </div>
+
+          <div class="match-form-row">
+            <label for="match-notes">Notas (opcional)</label>
+            <input id="match-notes" name="notes" type="text" placeholder="Turno clave, robo, jugada..." />
+          </div>
+
+          <p class="match-form-error" role="alert" hidden></p>
+
+          <button type="submit" class="match-submit-btn">Guardar partida</button>
+        </form>
+
+        <div class="match-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="scryfall.js"></script>
+  <script src="detalle.js"></script>
+</body>
+</html>
